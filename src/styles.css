@@ -37,6 +37,9 @@
   --font-sans: var(--font-app);
   --color-stim: var(--stim);
   --color-stim-foreground: var(--stim-foreground);
+  --color-jelly-a: var(--jelly-a);
+  --color-jelly-b: var(--jelly-b);
+  --color-jelly-c: var(--jelly-c);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -99,6 +102,11 @@
   --border: oklch(0.36 0.006 286);
   --stim: oklch(0.17 0.01 250);
   --stim-foreground: oklch(0.88 0.03 200);
+
+  /* Soft pastel glows for the jellyfish, same in every theme */
+  --jelly-a: oklch(0.86 0.07 200);
+  --jelly-b: oklch(0.84 0.08 320);
+  --jelly-c: oklch(0.87 0.07 85);
 
   /* Derived from the core tokens above */
   --card-foreground: var(--foreground);
@@ -221,27 +229,40 @@
   }
 }
 
+/* Jellyfish drift across their tank; cqw/cqh are the tank's own width/height. */
 @keyframes jelly-drift-a {
-  0% {
-    transform: translate(-10%, 18%) rotate(-6deg);
-  }
-  50% {
-    transform: translate(14%, -14%) rotate(5deg);
-  }
+  0%,
   100% {
-    transform: translate(-10%, 18%) rotate(-6deg);
+    transform: translate(0, 0) rotate(-5deg);
+  }
+  35% {
+    transform: translate(34cqw, -30cqh) rotate(6deg);
+  }
+  70% {
+    transform: translate(12cqw, -38cqh) rotate(-3deg);
   }
 }
 
 @keyframes jelly-drift-b {
-  0% {
-    transform: translate(12%, -12%) rotate(6deg);
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(5deg);
+  }
+  40% {
+    transform: translate(-36cqw, 26cqh) rotate(-6deg);
+  }
+  75% {
+    transform: translate(-14cqw, 44cqh) rotate(3deg);
+  }
+}
+
+@keyframes jelly-drift-c {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(3deg);
   }
   50% {
-    transform: translate(-12%, 16%) rotate(-5deg);
-  }
-  100% {
-    transform: translate(12%, -12%) rotate(6deg);
+    transform: translate(28cqw, -22cqh) rotate(-5deg);
   }
 }
 
@@ -251,6 +272,16 @@
     transform: scale(1, 1);
   }
   50% {
-    transform: scale(0.92, 1.08);
+    transform: scale(0.9, 1.07);
+  }
+}
+
+@keyframes jelly-sway {
+  0%,
+  100% {
+    transform: skewX(-5deg) scaleY(1);
+  }
+  50% {
+    transform: skewX(5deg) scaleY(1.08);
   }
 }

@@ -33,4 +33,5 @@ use the editor.
 - Themes and fonts are CSS-variable overrides in `src/styles.css`, selected by `data-theme`, `data-font` and `data-view` on `<html>` (set before paint by the boot script in `src/lib/prefs.tsx`). Why: no colour flash, and components stay on semantic tokens only.
 - Audio is synthesised in `src/lib/sound-engine.ts` (Web Audio) and speech goes through `usePrefs()`; both start only from a user tap. Why: no autoplay, no audio files.
 - Card and helpline content lives in `src/data/`; `src/test/cards.test.ts` enforces the card line and word limits.
-- The selected struggle on the home page is the `need` search param. Why: shareable, survives reload.
+- Every calm tool and every struggle is its own route (`/calm/*`, `/cards/$struggle`), built on `src/components/Page.tsx`. Why: the owner wants one thing per screen.
+- Calm sound and Hide Visuals state live in `src/lib/calm-context.tsx`, provided by the `/calm` layout route. Why: sound keeps playing across calm tool pages and stops on leaving Calm Mode.

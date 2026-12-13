@@ -11,6 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalmRouteImport } from './routes/calm'
+import { Route as HelplinesRouteImport } from './routes/helplines'
+import { Route as CalmIndexRouteImport } from './routes/calm.index'
+import { Route as CalmBreathingRouteImport } from './routes/calm.breathing'
+import { Route as CalmGroundingRouteImport } from './routes/calm.grounding'
+import { Route as CalmSandboxRouteImport } from './routes/calm.sandbox'
+import { Route as CalmVisualRouteImport } from './routes/calm.visual'
+import { Route as CardsIndexRouteImport } from './routes/cards.index'
+import { Route as CardsStruggleRouteImport } from './routes/cards.$struggle'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +30,127 @@ const CalmRoute = CalmRouteImport.update({
   path: '/calm',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HelplinesRoute = HelplinesRouteImport.update({
+  id: '/helplines',
+  path: '/helplines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalmIndexRoute = CalmIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CalmRoute,
+} as any)
+const CalmBreathingRoute = CalmBreathingRouteImport.update({
+  id: '/breathing',
+  path: '/breathing',
+  getParentRoute: () => CalmRoute,
+} as any)
+const CalmGroundingRoute = CalmGroundingRouteImport.update({
+  id: '/grounding',
+  path: '/grounding',
+  getParentRoute: () => CalmRoute,
+} as any)
+const CalmSandboxRoute = CalmSandboxRouteImport.update({
+  id: '/sandbox',
+  path: '/sandbox',
+  getParentRoute: () => CalmRoute,
+} as any)
+const CalmVisualRoute = CalmVisualRouteImport.update({
+  id: '/visual',
+  path: '/visual',
+  getParentRoute: () => CalmRoute,
+} as any)
+const CardsIndexRoute = CardsIndexRouteImport.update({
+  id: '/cards/',
+  path: '/cards/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardsStruggleRoute = CardsStruggleRouteImport.update({
+  id: '/cards/$struggle',
+  path: '/cards/$struggle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/calm': typeof CalmRoute
+  '/calm': typeof CalmRouteWithChildren
+  '/helplines': typeof HelplinesRoute
+  '/calm/breathing': typeof CalmBreathingRoute
+  '/calm/grounding': typeof CalmGroundingRoute
+  '/calm/sandbox': typeof CalmSandboxRoute
+  '/calm/visual': typeof CalmVisualRoute
+  '/cards/$struggle': typeof CardsStruggleRoute
+  '/calm/': typeof CalmIndexRoute
+  '/cards/': typeof CardsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/calm': typeof CalmRoute
+  '/helplines': typeof HelplinesRoute
+  '/calm/breathing': typeof CalmBreathingRoute
+  '/calm/grounding': typeof CalmGroundingRoute
+  '/calm/sandbox': typeof CalmSandboxRoute
+  '/calm/visual': typeof CalmVisualRoute
+  '/cards/$struggle': typeof CardsStruggleRoute
+  '/calm': typeof CalmIndexRoute
+  '/cards': typeof CardsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/calm': typeof CalmRoute
+  '/calm': typeof CalmRouteWithChildren
+  '/helplines': typeof HelplinesRoute
+  '/calm/breathing': typeof CalmBreathingRoute
+  '/calm/grounding': typeof CalmGroundingRoute
+  '/calm/sandbox': typeof CalmSandboxRoute
+  '/calm/visual': typeof CalmVisualRoute
+  '/cards/$struggle': typeof CardsStruggleRoute
+  '/calm/': typeof CalmIndexRoute
+  '/cards/': typeof CardsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/calm'
+  fullPaths:
+    | '/'
+    | '/calm'
+    | '/helplines'
+    | '/calm/breathing'
+    | '/calm/grounding'
+    | '/calm/sandbox'
+    | '/calm/visual'
+    | '/cards/$struggle'
+    | '/calm/'
+    | '/cards/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/calm'
-  id: '__root__' | '/' | '/calm'
+  to:
+    | '/'
+    | '/helplines'
+    | '/calm/breathing'
+    | '/calm/grounding'
+    | '/calm/sandbox'
+    | '/calm/visual'
+    | '/cards/$struggle'
+    | '/calm'
+    | '/cards'
+  id:
+    | '__root__'
+    | '/'
+    | '/calm'
+    | '/helplines'
+    | '/calm/breathing'
+    | '/calm/grounding'
+    | '/calm/sandbox'
+    | '/calm/visual'
+    | '/cards/$struggle'
+    | '/calm/'
+    | '/cards/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CalmRoute: typeof CalmRoute
+  CalmRoute: typeof CalmRouteWithChildren
+  HelplinesRoute: typeof HelplinesRoute
+  CardsStruggleRoute: typeof CardsStruggleRoute
+  CardsIndexRoute: typeof CardsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +169,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalmRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/helplines': {
+      id: '/helplines'
+      path: '/helplines'
+      fullPath: '/helplines'
+      preLoaderRoute: typeof HelplinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calm/': {
+      id: '/calm/'
+      path: '/'
+      fullPath: '/calm/'
+      preLoaderRoute: typeof CalmIndexRouteImport
+      parentRoute: typeof CalmRoute
+    }
+    '/calm/breathing': {
+      id: '/calm/breathing'
+      path: '/breathing'
+      fullPath: '/calm/breathing'
+      preLoaderRoute: typeof CalmBreathingRouteImport
+      parentRoute: typeof CalmRoute
+    }
+    '/calm/grounding': {
+      id: '/calm/grounding'
+      path: '/grounding'
+      fullPath: '/calm/grounding'
+      preLoaderRoute: typeof CalmGroundingRouteImport
+      parentRoute: typeof CalmRoute
+    }
+    '/calm/sandbox': {
+      id: '/calm/sandbox'
+      path: '/sandbox'
+      fullPath: '/calm/sandbox'
+      preLoaderRoute: typeof CalmSandboxRouteImport
+      parentRoute: typeof CalmRoute
+    }
+    '/calm/visual': {
+      id: '/calm/visual'
+      path: '/visual'
+      fullPath: '/calm/visual'
+      preLoaderRoute: typeof CalmVisualRouteImport
+      parentRoute: typeof CalmRoute
+    }
+    '/cards/': {
+      id: '/cards/'
+      path: '/cards'
+      fullPath: '/cards/'
+      preLoaderRoute: typeof CardsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cards/$struggle': {
+      id: '/cards/$struggle'
+      path: '/cards/$struggle'
+      fullPath: '/cards/$struggle'
+      preLoaderRoute: typeof CardsStruggleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface CalmRouteChildren {
+  CalmBreathingRoute: typeof CalmBreathingRoute
+  CalmGroundingRoute: typeof CalmGroundingRoute
+  CalmSandboxRoute: typeof CalmSandboxRoute
+  CalmVisualRoute: typeof CalmVisualRoute
+  CalmIndexRoute: typeof CalmIndexRoute
+}
+
+const CalmRouteChildren: CalmRouteChildren = {
+  CalmBreathingRoute: CalmBreathingRoute,
+  CalmGroundingRoute: CalmGroundingRoute,
+  CalmSandboxRoute: CalmSandboxRoute,
+  CalmVisualRoute: CalmVisualRoute,
+  CalmIndexRoute: CalmIndexRoute,
+}
+
+const CalmRouteWithChildren = CalmRoute._addFileChildren(CalmRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CalmRoute: CalmRoute,
+  CalmRoute: CalmRouteWithChildren,
+  HelplinesRoute: HelplinesRoute,
+  CardsStruggleRoute: CardsStruggleRoute,
+  CardsIndexRoute: CardsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

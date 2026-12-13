@@ -115,13 +115,17 @@ export const STRUGGLES: Struggle[] = [
   },
 ];
 
-export function isStruggleId(value: unknown): value is StruggleId {
-  return STRUGGLES.some((s) => s.id === value);
-}
-
 export const GROUNDING_STEPS = [
   "Step one. Look around slowly. Name five things you can see.",
   "Step two. Notice four things you can touch, and three things you can hear.",
   "Step three. Find two things you can smell, and one thing you can taste.",
   "Step four. Take one slow breath. You are here, and this will pass.",
+];
+
+/** The same four steps as shown on screen. */
+export const GROUNDING_LINES = [
+  "Name 5 things you can see.",
+  "Touch 4 things. Hear 3 things.",
+  "Smell 2 things. Taste 1 thing.",
+  "Take one slow breath. You are here.",
 ];

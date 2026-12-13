@@ -1,19 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ActionCards } from "@/components/ActionCards";
-import { isStruggleId, type StruggleId } from "@/data/cards";
+import { ArrowRight, LayoutGrid, Phone } from "lucide-react";
 
 export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>): { need?: StruggleId } => {
-    const need = search["need"];
-    return isStruggleId(need) ? { need } : {};
-  },
   head: () => ({
     meta: [
       { title: "Unblur — Zero clutter. Instant calm." },
       {
         name: "description",
         content:
-          "A quiet space for neurodivergent minds: one-tap calm mode and four-line action cards for time blindness, task paralysis, sensory overload and emotional floods.",
+          "A quiet space for neurodivergent minds: one-tap calm mode, four-line action cards and free crisis helplines.",
       },
       { property: "og:title", content: "Unblur — Zero clutter. Instant calm." },
       {
@@ -27,25 +22,38 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-function Home() {
-  const { need } = Route.useSearch();
-  return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-5 pt-10 pb-24 lg:grid lg:grid-cols-2 lg:items-start lg:gap-20 lg:pt-20">
-      <section className="lg:sticky lg:top-32">
-        <p className="text-base text-muted-foreground">Unblur</p>
-        <h1 className="mt-4 text-4xl leading-tight font-semibold text-balance">
-          Zero clutter. Instant calm.
-        </h1>
-        <Link
-          to="/calm"
-          className="mt-10 flex min-h-20 w-full items-center justify-center rounded-2xl bg-primary px-5 py-4 text-center text-xl font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          I'm Overwhelmed — Open Calm Mode
-        </Link>
-      </section>
+const box =
+  "grid min-h-40 grid-cols-[minmax(0,1fr)_auto] items-end gap-4 rounded-3xl border border-border bg-card p-6 transition-colors hover:bg-muted";
 
-      <div className="mt-20 lg:mt-0">
-        <ActionCards need={need} />
+function Home() {
+  return (
+    <main className="mx-auto w-full max-w-3xl flex-1 px-5 pt-10 pb-20">
+      <p className="text-base text-muted-foreground">Unblur</p>
+      <h1 className="mt-3 text-4xl leading-tight font-semibold text-balance">
+        Zero clutter. Instant calm.
+      </h1>
+
+      <div className="mt-12 grid gap-5 sm:grid-cols-2">
+        <Link to="/cards" className={box}>
+          <span className="min-w-0">
+            <LayoutGrid className="size-8 text-primary" aria-hidden />
+            <span className="mt-5 block text-2xl font-semibold">Action Cards</span>
+            <span className="mt-1 block text-base text-muted-foreground">
+              What do you need right now?
+            </span>
+          </span>
+          <ArrowRight className="size-6 shrink-0 text-muted-foreground" aria-hidden />
+        </Link>
+        <Link to="/helplines" className={box}>
+          <span className="min-w-0">
+            <Phone className="size-8 text-primary" aria-hidden />
+            <span className="mt-5 block text-2xl font-semibold">Helplines</span>
+            <span className="mt-1 block text-base text-muted-foreground">
+              Free crisis lines. One tap to call.
+            </span>
+          </span>
+          <ArrowRight className="size-6 shrink-0 text-muted-foreground" aria-hidden />
+        </Link>
       </div>
     </main>
   );

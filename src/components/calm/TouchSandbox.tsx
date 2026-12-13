@@ -68,7 +68,7 @@ export function TouchSandbox() {
   return (
     <section
       aria-label="Touch sandbox"
-      className="relative min-h-24 flex-1 overflow-hidden rounded-2xl border border-border bg-stim"
+      className="relative min-h-72 flex-1 overflow-hidden rounded-3xl border border-border bg-stim"
     >
       <canvas
         ref={canvasRef}
@@ -84,7 +84,7 @@ export function TouchSandbox() {
         }}
       />
       {!touched && (
-        <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-base text-stim-foreground">
+        <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-lg text-stim-foreground">
           Drag your finger here
         </p>
       )}
