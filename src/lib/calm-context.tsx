@@ -42,6 +42,7 @@ export function CalmProvider({ children }: { children: ReactNode }) {
     (id: SoundId) => {
       engine.current ??= new SoundEngine();
       const e = engine.current;
+      e.unlock();
       e.setVolume(volume / 100);
       setSoundAllowed(true);
       setActive((prev) => {

@@ -151,41 +151,42 @@
 
 :root[data-theme="sage"] {
   color-scheme: light;
-  --background: oklch(0.95 0.02 95);
-  --foreground: oklch(0.32 0.03 150);
-  --card: oklch(0.91 0.03 135);
-  --primary: oklch(0.5 0.06 150);
+  --background: oklch(0.92 0.024 130);
+  --foreground: oklch(0.3 0.032 150);
+  --card: oklch(0.87 0.035 138);
+  --primary: oklch(0.48 0.062 150);
   --primary-foreground: oklch(0.96 0.02 95);
-  --muted-foreground: oklch(0.44 0.03 150);
-  --border: oklch(0.8 0.035 140);
-  --stim: oklch(0.38 0.04 160);
+  --muted-foreground: oklch(0.4 0.032 150);
+  --border: oklch(0.74 0.04 140);
+  --stim: oklch(0.36 0.04 160);
   --stim-foreground: oklch(0.93 0.025 120);
 }
 
 :root[data-theme="paper"] {
   color-scheme: light;
-  --background: oklch(0.9 0.04 80);
-  --foreground: oklch(0.33 0.04 55);
-  --card: oklch(0.86 0.045 78);
-  --primary: oklch(0.48 0.07 50);
+  --background: oklch(0.86 0.042 74);
+  --foreground: oklch(0.31 0.04 55);
+  --card: oklch(0.82 0.048 72);
+  --primary: oklch(0.46 0.07 50);
   --primary-foreground: oklch(0.93 0.035 80);
-  --muted-foreground: oklch(0.44 0.04 55);
-  --border: oklch(0.75 0.05 75);
-  --stim: oklch(0.38 0.04 60);
+  --muted-foreground: oklch(0.42 0.04 55);
+  --border: oklch(0.7 0.05 70);
+  --stim: oklch(0.36 0.04 60);
   --stim-foreground: oklch(0.92 0.04 80);
 }
 
+/* Astigmatism: soft charcoal + warm off-white, never pure black or white. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: oklch(0.21 0.006 286); /* #18181B */
-  --foreground: oklch(0.92 0.004 286); /* #E4E4E7 */
-  --card: oklch(0.255 0.006 286);
+  --background: oklch(0.235 0.004 260); /* about #1E1F22 */
+  --foreground: oklch(0.94 0.012 90); /* about #F2EFE9 */
+  --card: oklch(0.275 0.005 260); /* about #222428 */
   --primary: oklch(0.68 0.05 235);
   --primary-foreground: oklch(0.2 0.02 240);
-  --muted-foreground: oklch(0.76 0.006 286);
-  --border: oklch(0.36 0.006 286);
-  --stim: oklch(0.17 0.01 250);
-  --stim-foreground: oklch(0.88 0.02 240);
+  --muted-foreground: oklch(0.78 0.01 90);
+  --border: oklch(0.38 0.006 260);
+  --stim: oklch(0.2 0.008 260);
+  --stim-foreground: oklch(0.9 0.015 90);
 }
 
 :root[data-font="dyslexia"] {
@@ -276,12 +277,71 @@
   }
 }
 
-@keyframes jelly-sway {
+/* Deep ocean scene behind the jellyfish */
+.jelly-scene {
+  background:
+    radial-gradient(120% 55% at 50% -8%, rgba(125, 211, 252, 0.28), transparent 65%),
+    linear-gradient(
+      to bottom,
+      #0b3a56 0%,
+      #0d4666 26%,
+      #0a3a58 55%,
+      #072a44 80%,
+      #051e33 100%
+    );
+}
+
+.jelly-rays span {
+  position: absolute;
+  top: -12%;
+  height: 75%;
+  background: linear-gradient(
+    to bottom,
+    rgba(186, 230, 253, 0.32),
+    rgba(186, 230, 253, 0.08) 70%,
+    transparent
+  );
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  filter: blur(9px);
+  transform-origin: 50% 0;
+  animation: ray-flicker 9s ease-in-out infinite;
+}
+
+@keyframes ray-flicker {
   0%,
   100% {
-    transform: skewX(-5deg) scaleY(1);
+    opacity: 0.35;
+    transform: skewX(-7deg);
   }
   50% {
-    transform: skewX(5deg) scaleY(1.08);
+    opacity: 0.8;
+    transform: skewX(-3deg);
+  }
+}
+
+@keyframes plankton-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(12px, -110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes tentacle-sway {
+  0%,
+  100% {
+    transform: skewX(-6deg) scaleY(1);
+  }
+  50% {
+    transform: skewX(6deg) scaleY(1.06);
   }
 }
