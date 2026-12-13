@@ -2,7 +2,7 @@ export const MAX_LINES_PER_CARD = 4;
 export const MAX_WORDS_PER_LINE = 8;
 export const CARDS_PER_STRUGGLE = 2;
 
-export type StruggleId = "time" | "task" | "sensory" | "emotion";
+export type StruggleId = "time" | "task" | "sensory" | "emotion" | "rejection";
 
 export type Struggle = {
   id: StruggleId;
@@ -109,6 +109,22 @@ export const STRUGGLES: Struggle[] = [
           "Say out loud: this feeling will pass.",
           "Walk to another room or step outside.",
           "Text one safe person the word flooded.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "rejection",
+    name: "Rejection Spiral / Emotional Flood",
+    plain: "a sting that keeps replaying in your head",
+    cards: [
+      {
+        id: "rejection-1",
+        lines: [
+          "Your brain is reading a sting as total danger\u2014this feeling is loud, not permanent.",
+          "Drop your shoulders, unclench your jaw, and exhale slowly for 6 seconds.",
+          "Don't reply, apologize, or replay the moment for the next 10 minutes.",
+          "Drink cold water or trace a line in the Sandbox until the wave passes.",
         ],
       },
     ],

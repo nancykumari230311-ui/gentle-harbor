@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ListenButton } from "@/components/ListenButton";
+import { MicroStepTimer } from "@/components/MicroStepTimer";
 import { Page } from "@/components/Page";
 import { tile } from "@/components/styles";
 import { STRUGGLES } from "@/data/cards";
@@ -47,6 +48,9 @@ function StrugglePage() {
                 </li>
               ))}
             </ol>
+            <div className="mt-5 border-t border-border pt-5">
+              <MicroStepTimer />
+            </div>
           </article>
         ))}
       </div>
