@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Themes and fonts are CSS-variable overrides in `src/styles.css`, selected by `data-theme`, `data-font` and `data-view` on `<html>` (set before paint by the boot script in `src/lib/prefs.tsx`). Why: no colour flash, and components stay on semantic tokens only.
+- Audio is synthesised in `src/lib/sound-engine.ts` (Web Audio) and speech goes through `usePrefs()`; both start only from a user tap. Why: no autoplay, no audio files.
+- Card and helpline content lives in `src/data/`; `src/test/cards.test.ts` enforces the card line and word limits.
+- The selected struggle on the home page is the `need` search param. Why: shareable, survives reload.
