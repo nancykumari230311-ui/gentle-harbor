@@ -95,6 +95,8 @@ export function TouchSandbox() {
     settingsRef.current = { tool, draw, size };
   }, [tool, draw, size]);
 
+  // Saving serialises every stroke, so it only ever runs after a stroke ends —
+  // never inside pointermove — and debounced so a flurry of taps costs one write.
   const save = () => {
     window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => {
@@ -103,7 +105,7 @@ export function TouchSandbox() {
       } catch {
         // storage blocked: drawings just live for this visit
       }
-    }, 400);
+    }, 500);
   };
 
   const render = () => {
@@ -147,7 +149,10 @@ export function TouchSandbox() {
     }
 
     const setup = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Phones render every canvas pixel on the GPU: at dpr 3 a full-screen canvas
+      // is millions of pixels per composited frame. Cap hard on mobile.
+      const mobile = window.matchMedia("(pointer: coarse)").matches || Math.min(window.innerWidth, window.innerHeight) < 640;
+      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5);
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       if (!w || !h) return;
@@ -202,9 +207,18 @@ export function TouchSandbox() {
     };
 
     setup();
-    const ro = new ResizeObserver(setup);
+    // Mobile browsers fire resize for the URL bar sliding in and out; regenerating
+    // the grain texture on each of those would stutter every scroll. Debounce it.
+    let resizeTimer: number | undefined;
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(setup, 200);
+    });
     ro.observe(canvas);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(resizeTimer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -259,6 +273,16 @@ export function TouchSandbox() {
     return [p[0] * (canvas?.clientWidth ?? 0), p[1] * (canvas?.clientHeight ?? 0)];
   };
 
+  // Each move paints the new segment onto both the persistent drawing layer and
+  // the visible canvas directly. No full-canvas clear + recomposite per event:
+  // that was clearing and redrawing the whole sand texture on every touchmove.
+  const paintBoth = (a: Pt, b: Pt, s: { tool: Tool; draw: Style; size: number }) => {
+    const g = canvasRef.current?.getContext("2d");
+    const dg = drawingRef.current?.getContext("2d");
+    if (dg) paintSegment(dg, a[0], a[1], b[0], b[1], s);
+    if (g) paintSegment(g, a[0], a[1], b[0], b[1], s);
+  };
+
   const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (sweepRaf.current) return;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -266,9 +290,7 @@ export function TouchSandbox() {
     const p = point(e);
     const c = toCanvas(p);
     strokeRef.current = { ...settingsRef.current, pts: [p] };
-    const g = canvasRef.current?.getContext("2d");
-    if (g) paintSegment(g, c[0], c[1], c[0] + 0.6, c[1] + 0.4, settingsRef.current);
-    render();
+    paintBoth(c, [c[0] + 0.6, c[1] + 0.4], settingsRef.current);
   };
 
   const onMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -282,9 +304,7 @@ export function TouchSandbox() {
     const cur = toCanvas(p);
     st.pts.push(p);
     if (st.pts.length > MAX_PTS) st.pts.shift();
-    const g = canvasRef.current?.getContext("2d");
-    if (g) paintSegment(g, prev[0], prev[1], cur[0], cur[1], st);
-    render();
+    paintBoth(prev, cur, st);
   };
 
   const onUp = () => {

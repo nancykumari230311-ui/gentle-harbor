@@ -210,6 +210,14 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Fast-tap responsiveness everywhere; the sand canvas opts out with
+     touch-action: none so drawing never scrolls the page. */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -295,14 +303,16 @@
   position: absolute;
   top: -12%;
   height: 75%;
+  /* Soft gradient edges instead of filter: blur(), which forces a costly
+     re-raster of the layer on every animated frame on mobile GPUs. */
   background: linear-gradient(
     to bottom,
-    rgba(186, 230, 253, 0.32),
+    rgba(186, 230, 253, 0.14),
+    rgba(186, 230, 253, 0.28) 18%,
     rgba(186, 230, 253, 0.08) 70%,
     transparent
   );
-  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
-  filter: blur(9px);
+  clip-path: polygon(40% 0, 60% 0, 92% 100%, 8% 100%);
   transform-origin: 50% 0;
   animation: ray-flicker 9s ease-in-out infinite;
 }

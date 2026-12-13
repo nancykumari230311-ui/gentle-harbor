@@ -21,13 +21,11 @@ function Jelly({
   drift,
   pulse,
   gradientId,
-  glowId,
 }: {
   className: string;
   drift: string;
   pulse: number;
   gradientId: string;
-  glowId: string;
 }) {
   const box: CSS = { transformBox: "fill-box", transformOrigin: "50% 0%" };
   return (
@@ -39,9 +37,7 @@ function Jelly({
             <stop offset="55%" stopColor="currentColor" stopOpacity="0.45" />
             <stop offset="100%" stopColor="currentColor" stopOpacity="0.12" />
           </radialGradient>
-          <filter id={glowId} x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="7" />
-          </filter>
+
         </defs>
         {/* long thin tentacles, each swaying on its own clock */}
         <g fill="none" stroke="currentColor" strokeLinecap="round">
@@ -63,14 +59,13 @@ function Jelly({
               d={d}
               strokeWidth={5}
               opacity={0.28}
-              filter={`url(#${glowId})`}
               style={{ ...box, animation: `tentacle-sway 8s ease-in-out ${-2 - i}s infinite` }}
             />
           ))}
         </g>
         {/* bell */}
         <g style={{ transformBox: "fill-box", transformOrigin: "50% 100%", animation: `jelly-pulse ${pulse}s ease-in-out infinite` }}>
-          <path d={BELL} fill="currentColor" opacity="0.4" filter={`url(#${glowId})`} />
+          <path d={BELL} fill="currentColor" opacity="0.4" />
           <path d={BELL} fill={`url(#${gradientId})`} />
           <path d={BELL} fill="none" stroke="rgba(240,252,255,0.85)" strokeWidth="1.6" />
           <ellipse cx="100" cy="56" rx="42" ry="20" fill="#ffffff" opacity="0.3" />
@@ -137,21 +132,18 @@ export function Jellyfish() {
       </div>
       <Jelly
         gradientId="jelly-grad-a"
-        glowId="jelly-glow-a"
         className="top-[40%] left-[4%] w-[46%] text-jelly-a"
         drift="jelly-drift-a 46s ease-in-out infinite"
         pulse={5}
       />
       <Jelly
         gradientId="jelly-grad-b"
-        glowId="jelly-glow-b"
         className="top-[4%] left-[54%] w-[38%] text-jelly-b opacity-85"
         drift="jelly-drift-b 58s ease-in-out infinite"
         pulse={6.5}
       />
       <Jelly
         gradientId="jelly-grad-c"
-        glowId="jelly-glow-c"
         className="top-[56%] left-[56%] w-[24%] text-jelly-c opacity-70"
         drift="jelly-drift-c 40s ease-in-out infinite"
         pulse={4.5}
